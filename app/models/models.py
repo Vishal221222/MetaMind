@@ -11,7 +11,7 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String(100), nullable=False)
     email = Column(String(150), unique=True, index=True, nullable=False)
-    password = Column(String(255), nullable=False)  # Stores Bcrypt hash, never plaintext
+    password = Column(String(255), nullable=False)  # Password hash; legacy accounts migrate when they log in
 
     sessions = relationship("ChatSession", back_populates="user", cascade="all, delete-orphan")
 

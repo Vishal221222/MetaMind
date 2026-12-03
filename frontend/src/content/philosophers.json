@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Chanakya",
+    "description": "Statecraft, Arthashastra & Strategic Realism"
+  },
+  {
+    "name": "Socrates",
+    "description": "Socratic Questioning & Moral Inquiry"
+  },
+  {
+    "name": "Guru Nanak",
+    "description": "Truthful Living, Equality & Spiritual Inquiry"
+  },
+  {
+    "name": "Friedrich Nietzsche",
+    "description": "Existentialism, Nihilism & Will to Power"
+  },
+  {
+    "name": "Adi Shankaracharya",
+    "description": "Advaita Vedanta & Non-Dual Consciousness"
+  },
+  {
+    "name": "Aristotle",
+    "description": "Logic, Virtue Ethics & Metaphysics"
+  },
+  {
+    "name": "Gautama Buddha",
+    "description": "Mindfulness, Ethics & The Middle Way"
+  },
+  {
+    "name": "Confucius",
+    "description": "Social Harmony, Duty & Moral Order"
+  },
+  {
+    "name": "Swami Vivekananda",
+    "description": "Practical Vedanta & Human Potential"
+  },
+  {
+    "name": "Marcus Aurelius",
+    "description": "Stoicism, Self-Discipline & Inner Calm"
+  }
+]

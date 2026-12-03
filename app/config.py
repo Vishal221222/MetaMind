@@ -1,3 +1,4 @@
+from urllib.parse import quote_plus
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,7 +20,7 @@ class Settings(BaseSettings):
     @property
     def database_url(self) -> str:
         return (
-            f"mysql+pymysql://{self.TIDB_USER}:{self.TIDB_PASSWORD}"
+            f"mysql+pymysql://{quote_plus(self.TIDB_USER)}:{quote_plus(self.TIDB_PASSWORD)}"
             f"@{self.TIDB_HOST}:{self.TIDB_PORT}/{self.TIDB_DATABASE}"
         )
 

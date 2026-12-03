@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models.models import User
-from app.services.auth_service import hash_password, verify_password, create_access_token
+from app.services.auth_service import hash_password, verify_password, create_access_token, password_needs_upgrade
 
 router = APIRouter(tags=["Auth"])
 templates = Jinja2Templates(directory="templates")
@@ -31,6 +31,10 @@ def login_submit(
             name="login.html",
             context={"error": "Wrong email or password. Please try again."},
         )
+
+    if password_needs_upgrade(user.password):
+        user.password = hash_password(password)
+        db.commit()
 
     token = create_access_token(data={"sub": str(user.id)})
     response = RedirectResponse(url="/", status_code=303)

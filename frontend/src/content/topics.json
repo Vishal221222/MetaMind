@@ -1,0 +1,574 @@
+[
+  {
+    "slug": "psychology",
+    "title": "Psychology",
+    "description": "Psychology is the scientific study of the human mind, behavior,\n        emotions, memory, learning, personality, and social interaction.",
+    "category": "Mind & decisions",
+    "sections": [
+      {
+        "id": "what-is-psychology",
+        "title": "What is Psychology?"
+      },
+      {
+        "id": "why-psychology-matters",
+        "title": "Why Psychology Matters"
+      },
+      {
+        "id": "key-concepts-in-psychology",
+        "title": "Key Concepts in Psychology"
+      },
+      {
+        "id": "main-branches-of-psychology",
+        "title": "Main Branches of Psychology"
+      },
+      {
+        "id": "famous-thinkers-and-researchers",
+        "title": "Famous Thinkers and Researchers"
+      },
+      {
+        "id": "real-world-applications",
+        "title": "Real-World Applications"
+      },
+      {
+        "id": "important-case-studies-and-ideas",
+        "title": "Important Case Studies and Ideas"
+      },
+      {
+        "id": "recommended-books",
+        "title": "Recommended Books"
+      },
+      {
+        "id": "free-learning-resources",
+        "title": "Free Learning Resources"
+      },
+      {
+        "id": "related-topics",
+        "title": "Related Topics"
+      }
+    ]
+  },
+  {
+    "slug": "philosophy",
+    "title": "Philosophy",
+    "description": "Philosophy is the disciplined search for wisdom. It explores reality,\n        knowledge, morality, consciousness, logic, politics, beauty, and the\n        meaning of human existence.",
+    "category": "Mind & decisions",
+    "sections": [
+      {
+        "id": "what-is-philosophy",
+        "title": "What is Philosophy?"
+      },
+      {
+        "id": "why-philosophy-matters",
+        "title": "Why Philosophy Matters"
+      },
+      {
+        "id": "core-questions-of-philosophy",
+        "title": "Core Questions of Philosophy"
+      },
+      {
+        "id": "main-branches-of-philosophy",
+        "title": "Main Branches of Philosophy"
+      },
+      {
+        "id": "key-concepts-in-philosophy",
+        "title": "Key Concepts in Philosophy"
+      },
+      {
+        "id": "major-schools-of-thought",
+        "title": "Major Schools of Thought"
+      },
+      {
+        "id": "famous-philosophers",
+        "title": "Famous Philosophers"
+      },
+      {
+        "id": "short-timeline-of-philosophy",
+        "title": "Short Timeline of Philosophy"
+      },
+      {
+        "id": "real-world-applications-of-philosophy",
+        "title": "Real-World Applications of Philosophy"
+      },
+      {
+        "id": "books",
+        "title": "Philosophy Books"
+      },
+      {
+        "id": "glossary",
+        "title": "Glossary"
+      },
+      {
+        "id": "resources",
+        "title": "Free Learning Resources"
+      },
+      {
+        "id": "related-topics",
+        "title": "Related Topics"
+      }
+    ]
+  },
+  {
+    "slug": "economics",
+    "title": "Behavioral Economics",
+    "description": "Behavioral economics studies how emotions, habits, biases, and social influence\n      affect financial decisions, markets, and everyday choices.",
+    "category": "Mind & decisions",
+    "sections": [
+      {
+        "id": "intro",
+        "title": "What is Behavioral Economics?"
+      },
+      {
+        "id": "books",
+        "title": "Behavioral Economics Books"
+      },
+      {
+        "id": "resources",
+        "title": "Quick Learning Guide"
+      }
+    ]
+  },
+  {
+    "slug": "gametheory",
+    "title": "Game Theory",
+    "description": "Game theory is the study of strategic decision-making where outcomes depend\n      on the actions of multiple players.",
+    "category": "Mind & decisions",
+    "sections": [
+      {
+        "id": "intro",
+        "title": "What is Game Theory?"
+      },
+      {
+        "id": "concepts",
+        "title": "Key Concepts"
+      },
+      {
+        "id": "real-life-applications",
+        "title": "Real Life Applications"
+      },
+      {
+        "id": "books",
+        "title": "Game Theory Books"
+      }
+    ]
+  },
+  {
+    "slug": "historiography",
+    "title": "Historiography",
+    "description": "Historiography is the study of how history is written, interpreted,\n      and understood through different perspectives, methods, and ideologies.",
+    "category": "Society & history",
+    "sections": [
+      {
+        "id": "intro",
+        "title": "What is Historiography?"
+      },
+      {
+        "id": "schools",
+        "title": "Major Schools of Historiography"
+      },
+      {
+        "id": "methods",
+        "title": "Historical Methods & Sources"
+      },
+      {
+        "id": "timeline",
+        "title": "Evolution Timeline"
+      },
+      {
+        "id": "important-historians",
+        "title": "Important Historians"
+      },
+      {
+        "id": "why-historiography-matters",
+        "title": "Why Historiography Matters"
+      },
+      {
+        "id": "books",
+        "title": "Recommended Books"
+      }
+    ]
+  },
+  {
+    "slug": "evolutionary-biology",
+    "title": "Evolutionary Biology",
+    "description": "Evolutionary biology explains how life changes across generations through\n      natural selection, mutation, genetic variation, adaptation, and speciation.",
+    "category": "Society & history",
+    "sections": [
+      {
+        "id": "intro",
+        "title": "What is Evolutionary Biology?"
+      },
+      {
+        "id": "concepts",
+        "title": "Core Concepts of Evolution"
+      },
+      {
+        "id": "how-natural-selection-works",
+        "title": "How Natural Selection Works"
+      },
+      {
+        "id": "evidence",
+        "title": "Evidence for Evolution"
+      },
+      {
+        "id": "timeline",
+        "title": "Evolution Timeline"
+      },
+      {
+        "id": "types-of-evolution",
+        "title": "Types of Evolution"
+      },
+      {
+        "id": "real-life-examples",
+        "title": "Real-Life Examples"
+      },
+      {
+        "id": "important-scientists",
+        "title": "Important Scientists"
+      },
+      {
+        "id": "why-evolutionary-biology-matters",
+        "title": "Why Evolutionary Biology Matters"
+      },
+      {
+        "id": "common-misconceptions",
+        "title": "Common Misconceptions"
+      },
+      {
+        "id": "quick-glossary",
+        "title": "Quick Glossary"
+      },
+      {
+        "id": "books",
+        "title": "Recommended Books"
+      },
+      {
+        "id": "mini-quiz",
+        "title": "Mini Quiz"
+      }
+    ]
+  },
+  {
+    "slug": "anthropology",
+    "title": "Anthropology",
+    "description": "Anthropology is the study of human beings, cultures, societies,\n      evolution, language, beliefs, traditions, and the ways people live\n      across time and place.",
+    "category": "Society & history",
+    "sections": [
+      {
+        "id": "intro",
+        "title": "What is Anthropology?"
+      },
+      {
+        "id": "branches",
+        "title": "Major Branches of Anthropology"
+      },
+      {
+        "id": "how-anthropologists-study-humans",
+        "title": "How Anthropologists Study Humans"
+      },
+      {
+        "id": "methods",
+        "title": "Research Methods in Anthropology"
+      },
+      {
+        "id": "culture",
+        "title": "Key Concepts in Anthropology"
+      },
+      {
+        "id": "human-evolution-and-anthropology",
+        "title": "Human Evolution and Anthropology"
+      },
+      {
+        "id": "culture-and-society",
+        "title": "Culture and Society"
+      },
+      {
+        "id": "applications-of-anthropology",
+        "title": "Applications of Anthropology"
+      },
+      {
+        "id": "important-anthropologists",
+        "title": "Important Anthropologists"
+      },
+      {
+        "id": "common-misconceptions",
+        "title": "Common Misconceptions"
+      },
+      {
+        "id": "quick-glossary",
+        "title": "Quick Glossary"
+      },
+      {
+        "id": "books",
+        "title": "Recommended Books"
+      },
+      {
+        "id": "mini-quiz",
+        "title": "Mini Quiz"
+      }
+    ]
+  },
+  {
+    "slug": "systems-thinking",
+    "title": "Systems Thinking",
+    "description": "Systems thinking is a way of understanding complex problems by looking at\n      relationships, feedback loops, patterns, structures, and how different parts\n      of a system influence each other.",
+    "category": "Systems & meaning",
+    "sections": [
+      {
+        "id": "intro",
+        "title": "What is Systems Thinking?"
+      },
+      {
+        "id": "concepts",
+        "title": "Core Concepts of Systems Thinking"
+      },
+      {
+        "id": "why-systems-thinking-matters",
+        "title": "Why Systems Thinking Matters"
+      },
+      {
+        "id": "loops",
+        "title": "Feedback Loops"
+      },
+      {
+        "id": "how-to-think-in-systems",
+        "title": "How to Think in Systems"
+      },
+      {
+        "id": "tools",
+        "title": "Tools Used in Systems Thinking"
+      },
+      {
+        "id": "the-iceberg-model",
+        "title": "The Iceberg Model"
+      },
+      {
+        "id": "real-life-applications",
+        "title": "Real-Life Applications"
+      },
+      {
+        "id": "common-systems-thinking-mistakes",
+        "title": "Common Systems Thinking Mistakes"
+      },
+      {
+        "id": "quick-glossary",
+        "title": "Quick Glossary"
+      },
+      {
+        "id": "books",
+        "title": "Recommended Books"
+      },
+      {
+        "id": "mini-quiz",
+        "title": "Mini Quiz"
+      }
+    ]
+  },
+  {
+    "slug": "linguistics",
+    "title": "Linguistics",
+    "description": "Linguistics is the scientific study of language. It explores how sounds,\n      words, grammar, meaning, communication, and human thought work together.",
+    "category": "Systems & meaning",
+    "sections": [
+      {
+        "id": "intro",
+        "title": "What is Linguistics?"
+      },
+      {
+        "id": "branches",
+        "title": "Major Branches of Linguistics"
+      },
+      {
+        "id": "concepts",
+        "title": "Key Concepts in Linguistics"
+      },
+      {
+        "id": "how-language-works",
+        "title": "How Language Works"
+      },
+      {
+        "id": "methods",
+        "title": "Research Methods in Linguistics"
+      },
+      {
+        "id": "language-levels",
+        "title": "Language Levels"
+      },
+      {
+        "id": "language-and-society",
+        "title": "Language and Society"
+      },
+      {
+        "id": "language-acquisition",
+        "title": "Language Acquisition"
+      },
+      {
+        "id": "applications-of-linguistics",
+        "title": "Applications of Linguistics"
+      },
+      {
+        "id": "important-linguists",
+        "title": "Important Linguists"
+      },
+      {
+        "id": "common-misconceptions",
+        "title": "Common Misconceptions"
+      },
+      {
+        "id": "quick-glossary",
+        "title": "Quick Glossary"
+      },
+      {
+        "id": "books",
+        "title": "Recommended Books"
+      },
+      {
+        "id": "mini-quiz",
+        "title": "Mini Quiz"
+      }
+    ]
+  },
+  {
+    "slug": "semiotics",
+    "title": "Semiotics",
+    "description": "Semiotics is the study of signs, symbols, meaning, communication, culture,\n      media, language, branding, images, and how humans interpret the world.",
+    "category": "Systems & meaning",
+    "sections": [
+      {
+        "id": "intro",
+        "title": "What is Semiotics?"
+      },
+      {
+        "id": "concepts",
+        "title": "Core Concepts of Semiotics"
+      },
+      {
+        "id": "models",
+        "title": "Major Models of Semiotics"
+      },
+      {
+        "id": "types-of-signs",
+        "title": "Types of Signs"
+      },
+      {
+        "id": "how-meaning-is-created",
+        "title": "How Meaning is Created"
+      },
+      {
+        "id": "denotation-and-connotation",
+        "title": "Denotation and Connotation"
+      },
+      {
+        "id": "semiotics-timeline",
+        "title": "Semiotics Timeline"
+      },
+      {
+        "id": "applications",
+        "title": "Applications of Semiotics"
+      },
+      {
+        "id": "semiotics-in-branding-and-design",
+        "title": "Semiotics in Branding and Design"
+      },
+      {
+        "id": "important-semiotic-thinkers",
+        "title": "Important Semiotic Thinkers"
+      },
+      {
+        "id": "common-misconceptions",
+        "title": "Common Misconceptions"
+      },
+      {
+        "id": "quick-glossary",
+        "title": "Quick Glossary"
+      },
+      {
+        "id": "books",
+        "title": "Recommended Books"
+      },
+      {
+        "id": "mini-quiz",
+        "title": "Mini Quiz"
+      }
+    ]
+  },
+  {
+    "slug": "ai-ethics",
+    "title": "AI Ethics",
+    "description": "AI Ethics studies how artificial intelligence should be designed, deployed,\n      governed, and controlled so that it remains fair, safe, transparent,\n      accountable, privacy-respecting, and beneficial to society.",
+    "category": "Systems & meaning",
+    "sections": [
+      {
+        "id": "intro",
+        "title": "What is AI Ethics?"
+      },
+      {
+        "id": "principles",
+        "title": "Core Principles of AI Ethics"
+      },
+      {
+        "id": "risks",
+        "title": "Major Ethical Risks in AI"
+      },
+      {
+        "id": "responsible-ai-development-lifecycle",
+        "title": "Responsible AI Development Lifecycle"
+      },
+      {
+        "id": "ai-ethics-framework",
+        "title": "AI Ethics Framework"
+      },
+      {
+        "id": "governance",
+        "title": "AI Governance"
+      },
+      {
+        "id": "high-risk-ai-areas",
+        "title": "High-Risk AI Areas"
+      },
+      {
+        "id": "ai-ethics-timeline",
+        "title": "AI Ethics Timeline"
+      },
+      {
+        "id": "ai-ethics-in-real-life",
+        "title": "AI Ethics in Real Life"
+      },
+      {
+        "id": "common-misconceptions",
+        "title": "Common Misconceptions"
+      },
+      {
+        "id": "quick-glossary",
+        "title": "Quick Glossary"
+      },
+      {
+        "id": "books",
+        "title": "Recommended Books with Links"
+      },
+      {
+        "id": "mini-quiz",
+        "title": "Mini Quiz"
+      }
+    ]
+  },
+  {
+    "slug": "about",
+    "title": "Why MetaMind Exists",
+    "description": "Most real-world questions do not fit inside a single textbook chapter. MetaMind brings\n        together 11 core lenses so you can read mind, behavior, culture, and complex systems side by side.",
+    "category": "About",
+    "sections": [
+      {
+        "id": "the-problem-with-single-lens-thinking",
+        "title": "The Problem With Single-Lens Thinking"
+      },
+      {
+        "id": "how-the-11-disciplines-are-organized",
+        "title": "How the 11 Disciplines Are Organized"
+      },
+      {
+        "id": "how-to-use-metamind",
+        "title": "How to Use MetaMind"
+      }
+    ]
+  }
+]
