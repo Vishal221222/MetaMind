@@ -30,7 +30,11 @@ def home(request: Request, user: Optional[User] = Depends(get_current_user)):
         request=request, name="home.html", context={"user": user}
     )
 
-
+@router.get("/about", response_class=HTMLResponse)
+def about_page(request: Request, user: Optional[User] = Depends(get_current_user)):
+    return templates.TemplateResponse(
+        request=request, name="about.html", context={"user": user}
+    )
 @router.get("/{topic_slug}", response_class=HTMLResponse)
 def topic_page(
     topic_slug: str,

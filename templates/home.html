@@ -4,52 +4,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MetaMind</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}?v=5" />
 </head>
-{% include 'chat_widget.html' %}
 <body>
 
   <header class="hero">
     <nav class="navbar">
-  <div class="logo">◆ MetaMind</div>
+      <div class="logo">◆ MetaMind</div>
 
-  <ul class="nav-links">
-    <li><a href="#topics">Topics</a></li>
-    <li><a href="#">About</a></li>
-     {% if user %}
-     <li class="user-menu">
-        <a href="#" class="user-btn">
-          <span class="user-avatar">
-            {{ user.username[0]|upper }}
-          </span>
-          <span>{{ user.username }}</span>
-          <span class="dropdown-arrow">▾</span>
-        </a>
+      <ul class="nav-links">
+        <li><a href="#topics">Topics</a></li>
+        <li><a href="/about">About</a></li>
 
-        <div class="user-dropdown">
-          <div class="user-info">
-            <strong>{{ user.username }}</strong>
-            <small>{{ user.email }}</small>
+        {% if user %}
+        <li class="user-menu" id="userMenu">
+          <a href="#" class="user-btn" id="userToggleBtn">
+            <span class="user-avatar">
+              {{ user.username[0]|upper }}
+            </span>
+            <span>{{ user.username }}</span>
+            <span class="dropdown-arrow">▾</span>
+          </a>
+
+          <div class="user-dropdown">
+            <div class="user-info">
+              <strong>{{ user.username }}</strong>
+              <small>{{ user.email }}</small>
+            </div>
+            <a href="/logout" class="logout-link">Logout</a>
           </div>
-          <a href="/logout" class="logout-link">Logout</a>
-        </div>
-      </li>
-      {%else%}
+        </li>
+        {% else %}
+        <li class="auth-menu" id="authMenu">
+          <a href="#" class="auth-combo-btn" id="authToggleBtn">
+            <span class="auth-dot"></span>
+            Login / Register
+          </a>
 
-    <li class="auth-menu">
-  <a href="#" class="auth-combo-btn" id="userlogo">
-    <span class="auth-dot"></span>
-    Login / Register
-  </a>
-
-  <div class="auth-dropdown" id="userlogo">
-    <a href="/login">Login</a>
-    <a href="/register">Create Account</a>
-  </div>
-</li>
-{% endif %}
-  </ul>
-</nav>
+          <div class="auth-dropdown">
+            <a href="/login">Login</a>
+            <a href="/register">Create Account</a>
+          </div>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
 
     <div class="hero-content">
       <h1>Explore the Ideas That Shape Our World</h1>
@@ -57,20 +56,86 @@
         Read about psychology, philosophy, economics, biology, culture,
         language, artificial intelligence, and more.
       </p>
+
+      <div class="hero-video-wrapper">
+        <video
+          id="heroVideo"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        >
+          <source src="{{ url_for('static', path='1128.mp4') }}" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+
+        <button
+          type="button"
+          id="muteToggleBtn"
+          class="video-mute-btn"
+          aria-label="Unmute video"
+          title="Unmute"
+        >
+          🔇
+        </button>
+      </div>
+
       <a href="#topics" class="hero-btn">Explore Topics</a>
     </div>
   </header>
 
   <main>
+    <section id="spotlight" class="spotlight-section">
+      <div class="spotlight-card">
+        <div class="spotlight-meta">
+          <span class="spotlight-badge">Topic Spotlight</span>
+          <span id="spotlightCategory" class="spotlight-category">Mind &amp; Decisions</span>
+        </div>
+
+        <h2 id="spotlightTitle">Psychology</h2>
+        <p id="spotlightQuestion" class="spotlight-question">
+          Core question: Why do intelligent people make predictable errors under stress, habit, or social pressure?
+        </p>
+        <p id="spotlightSummary" class="spotlight-summary">
+          Examine cognitive biases, perception, emotion, and decision-making patterns that shape how humans interpret reality before acting.
+        </p>
+
+        <div class="spotlight-actions">
+          <a id="spotlightLink" href="/psychology" class="hero-btn spotlight-btn">Open Topic</a>
+          <button type="button" id="nextSpotlightBtn" class="spotlight-next-btn">
+            Next Topic →
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section id="topics" class="topics-section">
       <h2>Choose a Topic</h2>
       <p class="section-description">
         Click on any topic to learn more. You can add detailed information pages later.
       </p>
+      <div class="topic-controls">
+        <input
+          type="search"
+          id="topicSearch"
+          class="topic-search"
+          placeholder="Search topics or keywords (e.g., incentives, signs, evolution)..."
+          aria-label="Search topics"
+        />
+
+        <div class="topic-filters" role="group" aria-label="Filter topics by category">
+          <button type="button" class="filter-pill active" data-filter="all">All (11)</button>
+          <button type="button" class="filter-pill" data-filter="mind">Mind &amp; Decisions</button>
+          <button type="button" class="filter-pill" data-filter="society">Society &amp; History</button>
+          <button type="button" class="filter-pill" data-filter="systems">Systems &amp; Meaning</button>
+        </div>
+      </div>
 
       <div class="topics-grid">
 
-        <a href="/psychology" class="topic-card psychology">
+        <a href="/psychology" class="topic-card psychology" data-category="mind">
           <div class="card-content">
             <span class="topic-icon">Ψ</span>
             <h3>Psychology</h3>
@@ -78,7 +143,7 @@
           </div>
         </a>
 
-        <a href="/philosophy" class="topic-card philosophy">
+        <a href="/philosophy" class="topic-card philosophy" data-category="mind">
           <div class="card-content">
             <span class="topic-icon">Φ</span>
             <h3>Philosophy</h3>
@@ -86,7 +151,7 @@
           </div>
         </a>
 
-        <a href="/economics" class="topic-card economics">
+        <a href="/economics" class="topic-card economics" data-category="mind" data-keywords="incentives biases markets">
           <div class="card-content">
             <span class="topic-icon">₹</span>
             <h3>Behavioral Economics</h3>
@@ -94,7 +159,7 @@
           </div>
         </a>
 
-        <a href="/Gametheory" class="topic-card game">
+        <a href="/Gametheory" class="topic-card game" data-category="mind" data-keywords="incentives strategy payoffs">
           <div class="card-content">
             <span class="topic-icon">♟</span>
             <h3>Game Theory</h3>
@@ -102,7 +167,7 @@
           </div>
         </a>
 
-        <a href="/Historiography" class="topic-card history">
+        <a href="/Historiography" class="topic-card history" data-category="society">
           <div class="card-content">
             <span class="topic-icon">⌛</span>
             <h3>Historiography</h3>
@@ -110,7 +175,7 @@
           </div>
         </a>
 
-        <a href="/Evolutionary-Biology" class="topic-card biology">
+        <a href="/Evolutionary-Biology" class="topic-card biology" data-category="society">
           <div class="card-content">
             <span class="topic-icon">🧬</span>
             <h3>Evolutionary Biology</h3>
@@ -118,7 +183,7 @@
           </div>
         </a>
 
-        <a href="/anthropology" class="topic-card anthropology">
+        <a href="/anthropology" class="topic-card anthropology" data-category="society">
           <div class="card-content">
             <span class="topic-icon">🌍</span>
             <h3>Anthropology</h3>
@@ -126,7 +191,7 @@
           </div>
         </a>
 
-        <a href="/systems-thinking" class="topic-card systems">
+        <a href="/systems-thinking" class="topic-card systems" data-category="systems">
           <div class="card-content">
             <span class="topic-icon">◎</span>
             <h3>Systems Thinking</h3>
@@ -134,7 +199,7 @@
           </div>
         </a>
 
-        <a href="/linguistics" class="topic-card linguistics">
+        <a href="/linguistics" class="topic-card linguistics" data-category="systems">
           <div class="card-content">
             <span class="topic-icon">A</span>
             <h3>Linguistics</h3>
@@ -142,7 +207,7 @@
           </div>
         </a>
 
-        <a href="/semiotics" class="topic-card semiotics">
+        <a href="/semiotics" class="topic-card semiotics" data-category="systems">
           <div class="card-content">
             <span class="topic-icon">✦</span>
             <h3>Semiotics</h3>
@@ -150,7 +215,7 @@
           </div>
         </a>
 
-        <a href="\ai-ethics" class="topic-card ai">
+        <a href="/ai-ethics" class="topic-card ai" data-category="systems">
           <div class="card-content">
             <span class="topic-icon">AI</span>
             <h3>AI Ethics</h3>
@@ -159,14 +224,416 @@
         </a>
 
       </div>
+
+      <p id="noTopicMatch" class="no-topic-match" hidden>
+        No matching topics found. Try another keyword or reset the filter.
+      </p>
+    </section>
+
+    <section id="intersections" class="intersection-section">
+      <div class="intersection-header">
+        <span class="intersection-kicker">Interdisciplinary Lens</span>
+        <h2>How These Disciplines Connect</h2>
+        <p class="section-description">
+          Real-world problems rarely sit inside a single subject. MetaMind pairs all 11
+          disciplines into connected lenses so you can trace mind, culture, and systems together.
+        </p>
+      </div>
+
+      <div class="intersection-grid">
+        <article class="intersection-card">
+          <span class="intersection-tags">Psychology · Philosophy · Behavioral Economics · Game Theory</span>
+          <h3>Mind, Values &amp; Strategic Choices</h3>
+          <p>
+            Explore how mental models, moral philosophy, cognitive biases, and strategic payoffs
+            shape human judgment, cooperation, and trade-offs.
+          </p>
+        </article>
+
+        <article class="intersection-card">
+          <span class="intersection-tags">Historiography · Evolutionary Biology · Anthropology</span>
+          <h3>Evolution, Culture &amp; Historical Lenses</h3>
+          <p>
+            Examine how biological adaptation, social structures, and competing historical
+            interpretations shape civilizations and how we read the past.
+          </p>
+        </article>
+
+        <article class="intersection-card">
+          <span class="intersection-tags">Systems Thinking · Linguistics · Semiotics · AI Ethics</span>
+          <h3>Feedback, Language, Signs &amp; Intelligence</h3>
+          <p>
+            Connect systemic feedback loops, human language, signs and symbols, and the ethical
+            responsibilities of modern artificial intelligence.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="philosophers" class="philosophers-section">
+      <h2>Great Philosophers</h2>
+      <p class="section-description">
+        Explore the minds that shaped human thought, ethics, strategy, and consciousness.
+      </p>
+
+      <div class="philosophers-grid">
+
+        <div class="philosopher-card">
+          <div class="philosopher-img-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sculpture%20of%20Chanakya%20with%20Chandragupta%20Maurya.jpg?width=400" alt="Chanakya" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="philosopher-info">
+            <span class="philosopher-origin">India</span>
+            <h3>Chanakya</h3>
+            <p>Statecraft, Arthashastra &amp; Strategic Realism</p>
+          </div>
+        </div>
+
+        <div class="philosopher-card">
+          <div class="philosopher-img-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bust%20of%20Socrates.JPG?width=400" alt="Socrates" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="philosopher-info">
+            <span class="philosopher-origin">Greece</span>
+            <h3>Socrates</h3>
+            <p>Socratic Questioning &amp; Moral Inquiry</p>
+          </div>
+        </div>
+
+        <div class="philosopher-card">
+          <div class="philosopher-img-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/W.%20Kapur%20Singh%2C%20%27Guru%20Nanak%27.jpg?width=400" alt="Guru Nanak" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="philosopher-info">
+            <span class="philosopher-origin">India</span>
+            <h3>Guru Nanak</h3>
+            <p>Truthful Living, Equality &amp; Spiritual Inquiry</p>
+          </div>
+        </div>
+
+        <div class="philosopher-card">
+          <div class="philosopher-img-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nietzsche1882.jpg?width=400" alt="Friedrich Nietzsche" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="philosopher-info">
+            <span class="philosopher-origin">Germany</span>
+            <h3>Friedrich Nietzsche</h3>
+            <p>Existentialism, Nihilism &amp; Will to Power</p>
+          </div>
+        </div>
+
+        <div class="philosopher-card">
+          <div class="philosopher-img-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Adishankara.jpg?width=400" alt="Adi Shankaracharya" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="philosopher-info">
+            <span class="philosopher-origin">India</span>
+            <h3>Adi Shankaracharya</h3>
+            <p>Advaita Vedanta &amp; Non-Dual Consciousness</p>
+          </div>
+        </div>
+
+        <div class="philosopher-card">
+          <div class="philosopher-img-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/5697.%20Bust%20of%20Aristotle%20in%20the%20Summer%20Garden.jpg?width=400" alt="Aristotle" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="philosopher-info">
+            <span class="philosopher-origin">Greece</span>
+            <h3>Aristotle</h3>
+            <p>Logic, Virtue Ethics &amp; Metaphysics</p>
+          </div>
+        </div>
+
+        <div class="philosopher-card">
+          <div class="philosopher-img-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gautama%20buddha.jpg?width=400" alt="Gautama Buddha" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="philosopher-info">
+            <span class="philosopher-origin">India</span>
+            <h3>Gautama Buddha</h3>
+            <p>Mindfulness, Ethics &amp; The Middle Way</p>
+          </div>
+        </div>
+
+        <div class="philosopher-card">
+          <div class="philosopher-img-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Konfuzius-1770.jpg?width=400" alt="Confucius" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="philosopher-info">
+            <span class="philosopher-origin">China</span>
+            <h3>Confucius</h3>
+            <p>Social Harmony, Duty &amp; Moral Order</p>
+          </div>
+        </div>
+
+        <div class="philosopher-card">
+          <div class="philosopher-img-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Swami%20vivekanand%20old%20archive.jpg?width=400" alt="Swami Vivekananda" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="philosopher-info">
+            <span class="philosopher-origin">India</span>
+            <h3>Swami Vivekananda</h3>
+            <p>Practical Vedanta &amp; Human Potential</p>
+          </div>
+        </div>
+
+        <div class="philosopher-card">
+          <div class="philosopher-img-wrap">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Marcus%20Aurelius%20(bust).jpg?width=400" alt="Marcus Aurelius" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="philosopher-info">
+            <span class="philosopher-origin">Rome</span>
+            <h3>Marcus Aurelius</h3>
+            <p>Stoicism, Self-Discipline &amp; Inner Calm</p>
+          </div>
+        </div>
+
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 MetaMind. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">◆ MetaMind</div>
+        <p>
+          An interdisciplinary space exploring mind, culture, strategy, and systems across 11 core
+          disciplines.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#intersections">Connections</a></li>
+          <li><a href="#spotlight">Topic Spotlight</a></li>
+          <li><a href="#topics">All 11 Topics</a></li>
+          <li><a href="/login">Login / Register</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Mind &amp; Choices</h4>
+        <ul>
+          <li><a href="/psychology">Psychology</a></li>
+          <li><a href="/philosophy">Philosophy</a></li>
+          <li><a href="/economics">Behavioral Economics</a></li>
+          <li><a href="/Gametheory">Game Theory</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Society, Systems &amp; AI</h4>
+        <ul>
+          <li><a href="/Historiography">Historiography</a></li>
+          <li><a href="/Evolutionary-Biology">Evolutionary Biology</a></li>
+          <li><a href="/anthropology">Anthropology</a></li>
+          <li><a href="/systems-thinking">Systems Thinking</a></li>
+          <li><a href="/linguistics">Linguistics</a></li>
+          <li><a href="/semiotics">Semiotics</a></li>
+          <li><a href="/ai-ethics">AI Ethics</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 MetaMind. Built for curious minds.</p>
+    </div>
   </footer>
-  
+
+  {% include 'chat_widget.html' %}
+
+  <script>
+    const heroVideo = document.getElementById("heroVideo");
+    const muteToggleBtn = document.getElementById("muteToggleBtn");
+    const topicSearch = document.getElementById("topicSearch");
+    const filterPills = document.querySelectorAll(".filter-pill");
+    const topicCards = document.querySelectorAll(".topic-card");
+    const noTopicMatch = document.getElementById("noTopicMatch");
+
+    if (heroVideo && muteToggleBtn) {
+      muteToggleBtn.addEventListener("click", () => {
+        heroVideo.muted = !heroVideo.muted;
+        if (heroVideo.muted) {
+          muteToggleBtn.textContent = "🔇";
+          muteToggleBtn.setAttribute("aria-label", "Unmute video");
+          muteToggleBtn.setAttribute("title", "Unmute");
+        } else {
+          muteToggleBtn.textContent = "🔊";
+          muteToggleBtn.setAttribute("aria-label", "Mute video");
+          muteToggleBtn.setAttribute("title", "Mute");
+          heroVideo.play();
+        }
+      });
+    }
+
+    let activeFilter = "all";
+
+    function applyTopicFilters() {
+      if (!topicSearch || !topicCards.length) return;
+
+      const query = topicSearch.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      topicCards.forEach((card) => {
+        const category = (card.dataset.category || "").toLowerCase();
+        const keywords = (card.dataset.keywords || "").toLowerCase();
+        const href = (card.getAttribute("href") || "").toLowerCase();
+        const searchText = `${card.textContent} ${category} ${keywords} ${href}`.toLowerCase();
+
+        const matchesCategory = activeFilter === "all" || category === activeFilter;
+        const matchesQuery = !query || searchText.includes(query);
+        const show = matchesCategory && matchesQuery;
+
+        card.classList.toggle("hidden", !show);
+        card.style.display = show ? "" : "none";
+        if (show) visibleCount += 1;
+      });
+
+      if (noTopicMatch) {
+        noTopicMatch.hidden = visibleCount > 0;
+      }
+    }
+
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        filterPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeFilter = (pill.dataset.filter || "all").toLowerCase();
+        applyTopicFilters();
+      });
+    });
+
+    if (topicSearch) {
+      topicSearch.addEventListener("input", applyTopicFilters);
+      topicSearch.addEventListener("search", applyTopicFilters);
+    }
+
+    const spotlightTopics = [
+      {
+        title: "Psychology",
+        category: "Mind & Decisions",
+        href: "/psychology",
+        question: "Why do intelligent people make predictable errors under stress, habit, or social pressure?",
+        summary: "Examine cognitive biases, perception, emotion, and decision-making patterns that shape how humans interpret reality before acting."
+      },
+      {
+        title: "Philosophy",
+        category: "Mind & Decisions",
+        href: "/philosophy",
+        question: "What can we genuinely know, what makes an action right, and how should a life be lived?",
+        summary: "Explore foundational inquiry into knowledge, ethics, consciousness, and existence across traditions."
+      },
+      {
+        title: "Behavioral Economics",
+        category: "Mind & Decisions",
+        href: "/economics",
+        question: "How do real human trade-offs diverge from purely rational economic models?",
+        summary: "Connect loss aversion, framing, defaults, and mental accounting with markets and everyday choices."
+      },
+      {
+        title: "Game Theory",
+        category: "Mind & Decisions",
+        href: "/Gametheory",
+        question: "How do incentives and expectations shape whether people cooperate, defect, or negotiate?",
+        summary: "Analyze strategic interaction, dominant strategies, equilibria, and repeated trust in multi-actor environments."
+      },
+      {
+        title: "Historiography",
+        category: "Society & History",
+        href: "/Historiography",
+        question: "How do historians select evidence, frame narratives, and re-evaluate past events over time?",
+        summary: "Look behind historical accounts to study sources, perspective, bias, and methods of interpretation."
+      },
+      {
+        title: "Evolutionary Biology",
+        category: "Society & History",
+        href: "/Evolutionary-Biology",
+        question: "How do selection pressures, adaptation, and trade-offs shape living systems over generations?",
+        summary: "Trace natural selection, genetics, and evolutionary trade-offs that underlie biological traits and behavior."
+      },
+      {
+        title: "Anthropology",
+        category: "Society & History",
+        href: "/anthropology",
+        question: "How do norms, rituals, kinship, and shared institutions hold diverse human societies together?",
+        summary: "Study cultural variation, social organization, and how communities build meaning across time and place."
+      },
+      {
+        title: "Systems Thinking",
+        category: "Systems & Meaning",
+        href: "/systems-thinking",
+        question: "Why do well-intentioned fixes sometimes backfire or create delayed side effects in complex systems?",
+        summary: "Map feedback loops, delays, bottlenecks, and leverage points across interconnected components."
+      },
+      {
+        title: "Linguistics",
+        category: "Systems & Meaning",
+        href: "/linguistics",
+        question: "How is infinite meaning structured out of finite sounds, grammar, and context?",
+        summary: "Investigate phonetics, syntax, semantics, and how language evolves and structures thought."
+      },
+      {
+        title: "Semiotics",
+        category: "Systems & Meaning",
+        href: "/semiotics",
+        question: "How do signs, symbols, icons, and visual cues carry layered meaning in culture?",
+        summary: "Decode signifiers, signified concepts, and cultural codes across media, design, and communication."
+      },
+      {
+        title: "AI Ethics",
+        category: "Systems & Meaning",
+        href: "/ai-ethics",
+        question: "When automated systems scale decisions, how do we safeguard fairness, accountability, and privacy?",
+        summary: "Examine bias in data, transparency, human oversight, and societal impact in modern AI systems."
+      }
+    ];
+
+    let spotlightIndex = 0;
+    const spotlightTitle = document.getElementById("spotlightTitle");
+    const spotlightCategory = document.getElementById("spotlightCategory");
+    const spotlightQuestion = document.getElementById("spotlightQuestion");
+    const spotlightSummary = document.getElementById("spotlightSummary");
+    const spotlightLink = document.getElementById("spotlightLink");
+    const nextSpotlightBtn = document.getElementById("nextSpotlightBtn");
+
+    function renderSpotlight(idx) {
+      const item = spotlightTopics[idx];
+      spotlightTitle.textContent = item.title;
+      spotlightCategory.textContent = item.category;
+      spotlightQuestion.textContent = `Core question: ${item.question}`;
+      spotlightSummary.textContent = item.summary;
+      spotlightLink.href = item.href;
+    }
+
+    if (nextSpotlightBtn) {
+      nextSpotlightBtn.addEventListener("click", () => {
+        spotlightIndex = (spotlightIndex + 1) % spotlightTopics.length;
+        renderSpotlight(spotlightIndex);
+      });
+    }
+
+    function setupClickDropdown(menuId, btnId) {
+      const menu = document.getElementById(menuId);
+      const btn = document.getElementById(btnId);
+      if (!menu || !btn) return;
+
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        menu.classList.toggle("open");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!menu.contains(e.target)) {
+          menu.classList.remove("open");
+        }
+      });
+    }
+
+    setupClickDropdown("authMenu", "authToggleBtn");
+    setupClickDropdown("userMenu", "userToggleBtn");
+  </script>
 
 </body>
-
 </html>

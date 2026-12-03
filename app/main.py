@@ -11,7 +11,5 @@ app = FastAPI(title="MetaMind AI")
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 app.include_router(auth.router)
-app.include_router(auth.router)
 app.include_router(chat.router)   
-app.include_router(pages.router)
 app.include_router(pages.router)

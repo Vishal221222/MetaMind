@@ -1,5 +1,4 @@
 <style>
-  /* Floating AI Pill Button */
   #mm-chat-toggle {
     position: fixed;
     bottom: 24px;
@@ -70,7 +69,6 @@
     font-weight: 400;
   }
 
-  /* Chat Window */
   #mm-chat-box {
     position: fixed;
     bottom: 96px;
@@ -182,24 +180,24 @@
   }
 </style>
 
-<!-- Floating AI Icon -->
+
 <button id="mm-chat-toggle" title="Ask anything to AI">
   <span class="mm-toggle-icon">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Antenna -->
+
       <line x1="12" y1="2.5" x2="12" y2="5.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
       <circle cx="12" cy="2" r="1.3" fill="#a5f3fc"/>
-      <!-- Bot Head -->
+     
       <rect x="4" y="6" width="16" height="12" rx="4" stroke="#ffffff" stroke-width="1.8" fill="rgba(255,255,255,0.12)"/>
-      <!-- Side Ears -->
+    
       <path d="M2.5 10.5V13.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
       <path d="M21.5 10.5V13.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-      <!-- Eyes -->
+   
       <circle cx="9.2" cy="11.5" r="1.4" fill="#a5f3fc"/>
       <circle cx="14.8" cy="11.5" r="1.4" fill="#a5f3fc"/>
-      <!-- Smile -->
+  
       <path d="M9.5 14.8C10.3 15.5 13.7 15.5 14.5 14.8" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
-      <!-- AI Sparkle -->
+   
       <path d="M19.5 2.5L20 4L21.5 4.5L20 5L19.5 6.5L19 5L17.5 4.5L19 4L19.5 2.5Z" fill="#fde047"/>
     </svg>
     <span class="mm-online-dot"></span>
@@ -211,7 +209,7 @@
   </span>
 </button>
 
-<!-- Chat Box -->
+
 <div id="mm-chat-box">
   <div class="mm-chat-header">
     <h4>◆ MetaMind AI Agent</h4>
@@ -238,7 +236,7 @@
     const sendBtn = document.getElementById("mm-chat-send");
     const messagesDiv = document.getElementById("mm-chat-messages");
 
-    // Persist a guest session ID per browser tab
+ 
     let sessionId = sessionStorage.getItem("mm_session_id");
     if (!sessionId) {
       sessionId = Math.random().toString(36).substring(2, 12);
@@ -253,7 +251,7 @@
     closeBtn.addEventListener("click", () => chatBox.classList.remove("open"));
 
     function formatLinks(text) {
-      // Convert [topic](/url) markdown links into clickable HTML links
+    
       return text.replace(
         /\[([^\]]+)\]\((\/[^\)]+)\)/g,
         '<a href="$2">$1</a>'
@@ -265,7 +263,7 @@
       const question = input.value.trim();
       if (!question) return;
 
-      // Add user message
+ 
       const userDiv = document.createElement("div");
       userDiv.className = "mm-msg user";
       userDiv.textContent = question;
@@ -274,7 +272,7 @@
       input.value = "";
       sendBtn.disabled = true;
 
-      // Add placeholder bot message
+      
       const botDiv = document.createElement("div");
       botDiv.className = "mm-msg bot";
       botDiv.textContent = "Thinking...";

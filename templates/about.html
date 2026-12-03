@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — MetaMind</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='about.css') }}?v=4" />
+</head>
+<body>
+  <header class="about-header">
+    <nav class="about-navbar">
+      <a href="/" class="about-brand">◆ MetaMind</a>
+      <ul class="about-nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/#intersections">Connections</a></li>
+        <li><a href="/#topics">All 11 Topics</a></li>
+        <li><a href="/about" class="active">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="about-hero">
+      <div class="about-hero-meta">
+        <span class="about-tag">About MetaMind</span>
+        <span class="about-symbol">◆</span>
+      </div>
+      <h1>Why MetaMind Exists</h1>
+      <p class="about-lead">
+        Most real-world questions do not fit inside a single textbook chapter. MetaMind brings
+        together 11 core lenses so you can read mind, behavior, culture, and complex systems side by side.
+      </p>
+      <p class="about-thesis">
+        Core thesis: Deeper understanding happens when you compare models across disciplines instead of relying on one lens.
+      </p>
+    </div>
+  </header>
+
+  <main class="about-main">
+    <section class="about-card">
+      <h2>The Problem With Single-Lens Thinking</h2>
+      <p>
+        Studying a subject in isolation makes it easy to miss blind spots. An economic model can
+        assume rational actors while ignoring cognitive bias; a historical account can highlight
+        events while overlooking feedback loops; a technical system can optimize metrics while
+        creating unintended social or ethical consequences. MetaMind is built to help you look
+        across those boundaries.
+      </p>
+    </section>
+
+    <section class="about-card">
+      <h2>How the 11 Disciplines Are Organized</h2>
+      <div class="about-pillars">
+        <div class="about-pillar">
+          <span class="about-pillar-topics">Psychology · Philosophy · Behavioral Economics · Game Theory</span>
+          <h3>Mind &amp; Decisions</h3>
+          <p>
+            How human perception, values, incentives, and strategic trade-offs shape judgment and action.
+          </p>
+        </div>
+
+        <div class="about-pillar">
+          <span class="about-pillar-topics">Historiography · Evolutionary Biology · Anthropology</span>
+          <h3>Society &amp; History</h3>
+          <p>
+            How adaptation, cultural institutions, and historical interpretation shape human societies over time.
+          </p>
+        </div>
+
+        <div class="about-pillar">
+          <span class="about-pillar-topics">Systems Thinking · Linguistics · Semiotics · AI Ethics</span>
+          <h3>Systems &amp; Meaning</h3>
+          <p>
+            How feedback loops, language, signs, and ethical accountability govern complex and intelligent systems.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-card">
+      <h2>How to Use MetaMind</h2>
+      <ul class="about-steps">
+        <li>Start with the Topic Spotlight or search bar on the home page to pick a core question</li>
+        <li>Compare connected disciplines on each topic page to spot overlapping mental models</li>
+        <li>Cycle through all 11 areas—from Psychology and Game Theory to Semiotics and AI Ethics</li>
+        <li>Return to the home grid anytime to trace how ideas connect across domains</li>
+      </ul>
+    </section>
+
+    <div class="about-actions">
+      <a href="/#topics" class="about-btn-primary">Explore All 11 Topics</a>
+      <a href="/" class="about-btn-secondary">Back to Home</a>
+    </div>
+  </main>
+
+  <footer class="about-footer">
+    <p>© 2026 MetaMind. Built for curious minds.</p>
+  </footer>
+</body>
+</html>
