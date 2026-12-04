@@ -5,6 +5,8 @@ import allTopics from '../content/topics.json';
 import philosophers from '../content/philosophers.json';
 import SubjectIcon, { subjectTone } from '../components/SubjectIcon.jsx';
 import collage from '../assets/learning-collage.png';
+import { topicImages } from '../content/topicImages.js';
+
 
 const topics = allTopics.filter((topic) => topic.slug !== 'about');
 const categories = ['All topics', ...new Set(topics.map((topic) => topic.category))];
@@ -44,6 +46,11 @@ export default function Home() {
           <p>Make sense of the mind, society, and the world around you. Explore 11 connected subjects, one interesting question at a time.</p>
           <div className="hero-actions">
             <Link className="button" to="/#topics">Explore subjects <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link to="/learn-with-ai" className="home-ai-button">
+  <span aria-hidden="true">✦</span>
+  Learn with AI
+  <span aria-hidden="true">↗</span>
+</Link>
             <a className="video-link" href="#introduction"><span><Play size={14} fill="currentColor" aria-hidden="true" /></span>Watch introduction</a>
           </div>
         </div>
@@ -81,12 +88,31 @@ export default function Home() {
         <div className="topic-list">
           {visibleTopics.map((topic) => (
             <Link className={`topic-entry tone-${subjectTone(topic.category)}`} key={topic.slug} to={`/${topic.slug}`}>
+              <div className="topic-card-image">
+  <img
+    src={topicImages[topic.slug]}
+    alt=""
+    loading="lazy"
+    decoding="async"
+    width="800"
+    height="500"
+    onError={(event) => {
+      event.currentTarget.style.display = 'none';
+    }}
+  />
+
+  <span className="topic-image-label" aria-hidden="true">
+    Explore a new perspective
+  </span>
+</div>
               <div className="topic-card-top"><span className="subject-symbol"><SubjectIcon slug={topic.slug} /></span><span className="subject-category">{topic.category}</span></div>
               <h3>{topic.title}</h3>
               <p>{shortDescriptions[topic.slug]}</p>
               <div className="topic-card-bottom"><span>Explore subject</span><ArrowRight size={19} aria-hidden="true" /></div>
             </Link>
+            
           ))}
+          
         </div>
         {!visibleTopics.length && <div className="empty-search"><Search size={30} aria-hidden="true" /><p>No topics match your search.</p><button className="text-button" onClick={() => { setQuery(''); setCategory('All topics'); }}>Clear search and filters</button></div>}
       </section>
