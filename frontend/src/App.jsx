@@ -7,6 +7,15 @@ import AuthPage from './pages/AuthPage.jsx';
 import ChatWidget from './components/ChatWidget.jsx';
 import { BookOpen, Menu } from 'lucide-react';
 import topics from './content/topics.json';
+import LearnWithAI from './pages/LearnWithAI.jsx';
+import AlternateHistory from './pages/AlternateHistory.jsx';
+import PhilosophyDebate from './pages/PhilosophyDebate.jsx';
+import QuizStudio from './pages/QuizStudio.jsx';
+import PsychologyConversation from './pages/PsychologyConversation.jsx';
+import ChessActivity from './pages/ChessActivity.jsx';
+import MemoryHeist from './pages/MemoryHeist.jsx';
+import InventLanguage from './pages/InventLanguage.jsx';
+import LanguageMissions from './pages/LanguageMissions.jsx';
 
 function ScrollToPage() {
   const { pathname, hash } = useLocation();
@@ -61,6 +70,10 @@ export default function App() {
           <nav id="main-navigation" className={menuOpen ? 'site-nav is-open' : 'site-nav'} aria-label="Main navigation">
             <NavLink to="/" end>Home</NavLink>
             <Link to="/#topics">Explore topics</Link>
+            <NavLink to="/learn-with-ai" className="ai-learning-nav">
+            
+  Learn with AI
+</NavLink>
             <NavLink to="/about">About</NavLink>
             <div className="account-nav">
               {checkingUser ? <span className="muted">Loading…</span> : user ? <>
@@ -75,6 +88,40 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/learn-with-ai" element={<LearnWithAI />} />
+          <Route
+  path="/learn-with-ai/alternate-history"
+  element={<AlternateHistory />}
+/>
+<Route
+  path="/learn-with-ai/philosophy-debate"
+  element={<PhilosophyDebate />}
+/>
+<Route
+  path="/learn-with-ai/quiz"
+  element={<QuizStudio />}
+/>
+<Route
+  path="/learn-with-ai/psychology"
+  element={<PsychologyConversation />}
+/>
+<Route
+  path="/learn-with-ai/chess"
+  element={<ChessActivity />}
+  
+/>
+<Route
+  path="/learn-with-ai/memory-heist"
+  element={<MemoryHeist />}
+/>
+<Route
+  path="/learn-with-ai/invent-language"
+  element={<InventLanguage />}
+/>
+<Route
+  path="/learn-with-ai/languages"
+  element={<LanguageMissions />}
+/>
           {topics.map((topic) => <Route key={topic.slug} path={`/${topic.slug}`} element={<ReadingPage topic={topic} />} />)}
           <Route path="/login" element={<AuthPage mode="login" onLogin={setUser} />} />
           <Route path="/register" element={<AuthPage mode="register" onLogin={setUser} />} />
